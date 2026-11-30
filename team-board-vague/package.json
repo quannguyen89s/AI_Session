@@ -1,0 +1,9 @@
+{
+  "name": "team-board-vague",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Part A - Team task board built from a vague prompt",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
