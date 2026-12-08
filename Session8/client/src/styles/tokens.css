@@ -1,0 +1,41 @@
+/* Team Board design tokens – the ONLY source of colours, font sizes and spacing. */
+:root {
+  /* Colours */
+  --color-primary: #2357d9;       /* buttons, links, focus accents */
+  --color-primary-contrast: #ffffff;
+  --color-accent: #f5a524;        /* focus ring */
+  --color-danger: #b42318;        /* errors, delete, overdue */
+  --color-danger-contrast: #ffffff;
+  --color-gray-50: #f4f5f7;       /* page background */
+  --color-gray-100: #e9ecf1;      /* column background */
+  --color-gray-300: #b6bec9;      /* borders of inputs */
+  --color-gray-200: #d9dde3;      /* card borders */
+  --color-gray-600: #52606d;      /* secondary text (≥ 4.5:1 on white and gray-100) */
+  --color-gray-900: #1f2933;      /* body text */
+  --color-surface: #ffffff;
+
+  /* Priority badges (text/background pairs ≥ 4.5:1) */
+  --color-priority-high-bg: #fde2e1;
+  --color-priority-high-fg: #8a1c14;
+  --color-priority-medium-bg: #fdf0d5;
+  --color-priority-medium-fg: #7a4a00;
+  --color-priority-low-bg: #e3e8ef;
+  --color-priority-low-fg: #3e4c59;
+
+  /* Typography: 2 heading sizes + 1 body size (+ small) */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-h1: 1.75rem;
+  --font-size-h2: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.85rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
+  --radius: 8px;
+  --radius-small: 4px;
+}
