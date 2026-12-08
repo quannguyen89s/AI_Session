@@ -9,7 +9,7 @@ permissions:
 
 env:
   # Only the newest session folder is the "live" project; older folders are lab snapshots.
-  PROJECT_DIR: Session7
+  PROJECT_DIR: Session9
 
 jobs:
   test:
@@ -17,6 +17,17 @@ jobs:
     defaults:
       run:
         working-directory: ${{ env.PROJECT_DIR }}
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: teamboard
+          POSTGRES_PASSWORD: teamboard # throwaway CI database
+          POSTGRES_DB: teamboard
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U teamboard"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
