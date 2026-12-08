@@ -1,0 +1,28 @@
+import type { Task, TaskInput, TaskStatus } from './types';
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`/api${path}`, {
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...init?.headers },
+  });
+  if (!res.ok) {
+    const body: unknown = await res.json().catch(() => null);
+    const message =
+      body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
+        ? body.error
+        : `Request failed (${res.status})`;
+    throw new Error(message);
+  }
+  return (res.status === 204 ? undefined : await res.json()) as T;
+}
+
+export const api = {
+  listTasks: () => request<Task[]>('/tasks'),
+  createTask: (input: TaskInput) =>
+    request<Task>('/tasks', { method: 'POST', body: JSON.stringify(input) }),
+  updateTask: (id: number, input: TaskInput) =>
+    request<Task>(`/tasks/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
+  updateStatus: (id: number, status: TaskStatus) =>
+    request<Task>(`/tasks/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  deleteTask: (id: number) => request<void>(`/tasks/${id}`, { method: 'DELETE' }),
+};
