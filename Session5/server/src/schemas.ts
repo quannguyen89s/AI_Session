@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const TASK_STATUSES = ['todo', 'doing', 'done'] as const;
+export const TASK_PRIORITIES = ['low', 'medium', 'high'] as const;
 
 export const taskInputSchema = z.object({
   title: z
@@ -16,6 +17,7 @@ export const taskInputSchema = z.object({
     .nullish()
     .transform((value) => value || null),
   status: z.enum(TASK_STATUSES).optional(),
+  priority: z.enum(TASK_PRIORITIES, { error: 'Priority must be one of: low, medium, high' }).optional(),
   dueDate: z.iso.date({ error: 'dueDate must be a valid date (YYYY-MM-DD)' }).nullable().optional(),
 });
 

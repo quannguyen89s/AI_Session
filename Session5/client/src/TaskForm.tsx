@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { TITLE_MAX_LENGTH, type Task, type TaskInput } from './types';
+import { PRIORITIES, PRIORITY_LABELS, TITLE_MAX_LENGTH, type Task, type TaskInput, type TaskPriority } from './types';
 
 interface TaskFormProps {
   editingTask: Task | null;
@@ -7,7 +7,7 @@ interface TaskFormProps {
   onCancelEdit: () => void;
 }
 
-const EMPTY_INPUT: TaskInput = { title: '', description: '', assignee: '', dueDate: '' };
+const EMPTY_INPUT: TaskInput = { title: '', description: '', assignee: '', priority: 'medium', dueDate: '' };
 
 function validate(input: TaskInput): string | null {
   const title = input.title.trim();
@@ -28,6 +28,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
             title: editingTask.title,
             description: editingTask.description,
             assignee: editingTask.assignee ?? '',
+            priority: editingTask.priority,
             dueDate: editingTask.dueDate ?? '',
           }
         : EMPTY_INPUT,
@@ -82,6 +83,20 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
           value={input.assignee}
           onChange={(e) => setInput({ ...input, assignee: e.target.value })}
         />
+      </div>
+      <div className="field">
+        <label htmlFor="task-priority">Priority</label>
+        <select
+          id="task-priority"
+          value={input.priority}
+          onChange={(e) => setInput({ ...input, priority: e.target.value as TaskPriority })}
+        >
+          {PRIORITIES.map((p) => (
+            <option key={p} value={p}>
+              {PRIORITY_LABELS[p]}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="field">
         <label htmlFor="task-due-date">Due date</label>

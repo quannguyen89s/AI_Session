@@ -25,3 +25,11 @@
 - **What I checked:** commit `test: US-04 acceptance tests (failing)` is before `feat: US-04 ...`; 6 failing tests turned green; diff has no special-casing of test data (`2026-10-01` appears only in tests).
 - **What was wrong / what I changed:** (1) the first test setup used `prisma migrate reset`, which Prisma refuses to run from an AI agent without explicit user consent – replaced with "delete test.db + `prisma migrate deploy`" (no destructive command needed). (2) The E2E test found two inputs labelled "Assignee" (form + filter) → renamed the filter label. (3) Weak test: "deletes a task" only checked the 204 status – now also checks that GET returns 404.
 - **What I learned:** E2E tests with label locators double as an accessibility check.
+
+### 2026-12-08 – Session 5: automations + US-05 priority
+- **Goal:** build `/test-and-fix` and a read-only `code-reviewer` subagent, then build US-05 with them.
+- **Key prompt(s):** `/test-and-fix` after implementing US-05; "Use the code-reviewer subagent on my branch."
+- **What the agent did:** `priority` column (default "medium") + zod enum, priority select in the form, badge on the card, `sortByPriority` (high → medium → low, newest first).
+- **What I checked:** failing tests committed first (3 server tests + 1 client file red), then green; lint; E2E still green.
+- **What was wrong / what I changed:** two client test fixtures were missing the new `priority` field (type error only). `/test-and-fix` is not allowed to edit tests, so it stopped and reported it – I added `priority: 'medium'` to the fixtures myself. Review finding kept as LOW: `e.target.value as TaskPriority` cast in the form (safe because the `<select>` only offers valid values; the server validates anyway).
+- **What I learned:** the "never edit tests" rule needs a human escape hatch for pure fixture-shape changes.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { TaskCard } from './TaskCard';
 import { TaskForm } from './TaskForm';
+import { sortByPriority } from './taskOrder';
 import { STATUSES, STATUS_LABELS, type Task, type TaskInput, type TaskStatus } from './types';
 
 export function App() {
@@ -103,7 +104,7 @@ export function App() {
       </div>
       <div className="board">
         {STATUSES.map((status) => {
-          const columnTasks = visibleTasks.filter((t) => t.status === status);
+          const columnTasks = sortByPriority(visibleTasks.filter((t) => t.status === status));
           return (
             <section key={status} className="column" aria-labelledby={`column-${status}`}>
               <h2 id={`column-${status}`}>

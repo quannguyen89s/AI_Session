@@ -60,3 +60,13 @@ body {
   color: #fff;
   font-weight: 600;
 }
+.badge-priority {
+  justify-self: start;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.priority-high { background: #fde2e1; color: #8a1c14; }
+.priority-medium { background: #fdf0d5; color: #7a4a00; }
+.priority-low { background: #e3e8ef; color: #3e4c59; }

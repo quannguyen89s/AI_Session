@@ -1,4 +1,5 @@
 export type TaskStatus = 'todo' | 'doing' | 'done';
+export type TaskPriority = 'low' | 'medium' | 'high';
 
 export interface Task {
   id: number;
@@ -6,6 +7,7 @@ export interface Task {
   description: string;
   assignee: string | null;
   status: TaskStatus;
+  priority: TaskPriority;
   dueDate: string | null;
   createdAt: string;
   updatedAt: string;
@@ -15,6 +17,7 @@ export interface TaskInput {
   title: string;
   description: string;
   assignee: string;
+  priority: TaskPriority;
   /** YYYY-MM-DD, or '' for no due date */
   dueDate: string;
 }
@@ -28,3 +31,11 @@ export const STATUS_LABELS: Record<TaskStatus, string> = {
 };
 
 export const STATUSES: readonly TaskStatus[] = ['todo', 'doing', 'done'];
+
+export const PRIORITIES: readonly TaskPriority[] = ['high', 'medium', 'low'];
+
+export const PRIORITY_LABELS: Record<TaskPriority, string> = {
+  high: 'High',
+  medium: 'Medium',
+  low: 'Low',
+};

@@ -1,5 +1,5 @@
 import { isOverdue } from './dates';
-import { STATUSES, STATUS_LABELS, type Task, type TaskStatus } from './types';
+import { PRIORITY_LABELS, STATUSES, STATUS_LABELS, type Task, type TaskStatus } from './types';
 
 interface TaskCardProps {
   task: Task;
@@ -16,6 +16,7 @@ export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
   return (
     <li className="task-card">
       <h3>{task.title}</h3>
+      <span className={`badge-priority priority-${task.priority}`}>{PRIORITY_LABELS[task.priority]}</span>
       {task.description && <p className="task-description">{task.description}</p>}
       <p className="task-meta">
         {task.assignee ?? 'Unassigned'}
