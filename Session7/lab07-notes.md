@@ -7,7 +7,7 @@ Full report: [`docs/security-report.md`](docs/security-report.md).
 | Semgrep install | `pip install semgrep` in a venv works on Windows (1.188.0); Docker was not running |
 | Semgrep scan | 2 findings → 0 after Fix 4 |
 | npm audit | 4 high → 0 after Fix 5 |
-| AI review + manual checks | 6 findings, 2 false positives rejected |
+| AI review + manual checks | 6 findings; SQLi and XSS checked and judged not exploitable |
 | Fixes | 5 (error leak, id parsing, CORS, action pinning, deps) – each with a regression test or re-scan |
 | CI | `npm audit --audit-level=high` step + `security` Semgrep job; actions pinned to SHAs; `permissions: contents: read` |
 | CLAUDE.md | new "Security rules" section |

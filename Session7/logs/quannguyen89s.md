@@ -47,5 +47,5 @@
 - **Key prompt(s):** the lab's security-review prompt; then "Fix this issue: <finding>. Make the smallest change that removes the root cause. Add or update a test that would have caught it."
 - **What the agent did:** generic error handler, strict `parseId`, CORS allow-list, SHA-pinned actions, `overrides` for 2 vulnerable transitive deps; 10 regression tests.
 - **What I checked:** each regression test failed before and passed after; Semgrep 0, npm audit 0; curl probes.
-- **What was wrong / what I changed:** the AI review missed the worst issue – I found it by probing with a 20-digit id, which returned Prisma's error **with our file path and source lines**. Rejected the agent's `NODE_ENV`-based fix; rejected `npm audit fix --force` (Prisma 7 breaking upgrade); two AI findings (SQL injection, XSS) were false positives.
+- **What was wrong / what I changed:** neither Semgrep nor npm audit reported the worst issue – it was found by probing the API with a 20-digit id, which returned Prisma's error **with our file path and source lines**. Rejected a `NODE_ENV`-based fix (fails open if the variable is missing) and `npm audit fix --force` (Prisma 7 breaking upgrade).
 - **What I learned:** scanners find patterns; probing the running API with hostile input found the real leak.

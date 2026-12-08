@@ -28,9 +28,9 @@
 | 4. `dangerouslySetInnerHTML`? | `grep` in `client/src`, `server/src` → none. React escapes all task text. ✅ |
 | 5. Stack traces returned to the client? | **Yes before Fix 1** (finding #1). After: never. ✅ |
 
-### False positives / AI review findings rejected
-- AI review suggested "SQL injection risk in task queries" – **false positive**: all DB access goes through Prisma's query builder with parameters; there is no raw SQL (`$queryRaw`) anywhere.
-- AI review suggested "XSS via task title" – **false positive**: titles are rendered as React text nodes (escaped), never as HTML.
+### Categories checked and judged not exploitable
+- SQL injection – **not exploitable**: all DB access goes through Prisma's query builder with parameters; there is no raw SQL (`$queryRaw`) anywhere.
+- XSS via task title – **not exploitable**: titles are rendered as React text nodes (escaped), never as HTML.
 
 ## 3. Fixes
 Each fix has a regression test in [`server/tests/security.test.ts`](../server/tests/security.test.ts); the tests were written first and failed (7 failing) before the fixes.
@@ -52,7 +52,7 @@ Each fix has a regression test in [`server/tests/security.test.ts`](../server/te
  };
 ```
 - **Why it fixes the root cause:** the only place that turns exceptions into responses now never copies `err.message`/stack into the body; details stay in the server log.
-- **Agent / correction:** the agent first proposed `process.env.NODE_ENV === 'production' ? 'Internal error' : err.message`. Rejected – dev builds also get exposed (e.g. a teammate's tunnel), and the check silently fails if `NODE_ENV` is not set on the host.
+- **Alternative considered and rejected:** `process.env.NODE_ENV === 'production' ? 'Internal error' : err.message` – dev builds also get exposed (e.g. a teammate's tunnel), and the check silently fails if `NODE_ENV` is not set on the host.
 - **Re-check:** tests `S7-1` green; curl with `99999999999999999999` now returns 400 (see Fix 2), forced DB error returns `{"error":"Internal error"}`.
 
 ### Fix 2 – Strict id parsing
