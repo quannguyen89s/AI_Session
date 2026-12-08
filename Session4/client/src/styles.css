@@ -52,3 +52,11 @@ body {
 .column h2 { margin: 0; font-size: 1rem; }
 .column-count { background: #fff; border-radius: 999px; padding: 0 0.5rem; font-size: 0.85rem; }
 @media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
+.badge-overdue {
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: #b42318;
+  color: #fff;
+  font-weight: 600;
+}

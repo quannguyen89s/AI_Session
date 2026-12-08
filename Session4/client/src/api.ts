@@ -16,12 +16,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
+function toBody(input: TaskInput): string {
+  return JSON.stringify({ ...input, dueDate: input.dueDate || null });
+}
+
 export const api = {
   listTasks: () => request<Task[]>('/tasks'),
   createTask: (input: TaskInput) =>
-    request<Task>('/tasks', { method: 'POST', body: JSON.stringify(input) }),
+    request<Task>('/tasks', { method: 'POST', body: toBody(input) }),
   updateTask: (id: number, input: TaskInput) =>
-    request<Task>(`/tasks/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
+    request<Task>(`/tasks/${id}`, { method: 'PUT', body: toBody(input) }),
   updateStatus: (id: number, status: TaskStatus) =>
     request<Task>(`/tasks/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   deleteTask: (id: number) => request<void>(`/tasks/${id}`, { method: 'DELETE' }),

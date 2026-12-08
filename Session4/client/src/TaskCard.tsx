@@ -1,3 +1,4 @@
+import { isOverdue } from './dates';
 import { STATUSES, STATUS_LABELS, type Task, type TaskStatus } from './types';
 
 interface TaskCardProps {
@@ -16,7 +17,11 @@ export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
     <li className="task-card">
       <h3>{task.title}</h3>
       {task.description && <p className="task-description">{task.description}</p>}
-      <p className="task-meta">{task.assignee ?? 'Unassigned'}</p>
+      <p className="task-meta">
+        {task.assignee ?? 'Unassigned'}
+        {task.dueDate && <> · Due {task.dueDate}</>}
+        {isOverdue(task) && <span className="badge-overdue">Overdue</span>}
+      </p>
       <div className="task-actions">
         {prev && (
           <button type="button" className="btn" onClick={() => onMove(task, prev)}>

@@ -16,6 +16,7 @@ export const taskInputSchema = z.object({
     .nullish()
     .transform((value) => value || null),
   status: z.enum(TASK_STATUSES).optional(),
+  dueDate: z.iso.date({ error: 'dueDate must be a valid date (YYYY-MM-DD)' }).nullable().optional(),
 });
 
 export const statusInputSchema = z.object({

@@ -7,7 +7,7 @@ interface TaskFormProps {
   onCancelEdit: () => void;
 }
 
-const EMPTY_INPUT: TaskInput = { title: '', description: '', assignee: '' };
+const EMPTY_INPUT: TaskInput = { title: '', description: '', assignee: '', dueDate: '' };
 
 function validate(input: TaskInput): string | null {
   const title = input.title.trim();
@@ -28,6 +28,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
             title: editingTask.title,
             description: editingTask.description,
             assignee: editingTask.assignee ?? '',
+            dueDate: editingTask.dueDate ?? '',
           }
         : EMPTY_INPUT,
     );
@@ -80,6 +81,15 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
           id="task-assignee"
           value={input.assignee}
           onChange={(e) => setInput({ ...input, assignee: e.target.value })}
+        />
+      </div>
+      <div className="field">
+        <label htmlFor="task-due-date">Due date</label>
+        <input
+          id="task-due-date"
+          type="date"
+          value={input.dueDate}
+          onChange={(e) => setInput({ ...input, dueDate: e.target.value })}
         />
       </div>
       <div className="field">
