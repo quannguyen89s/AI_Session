@@ -1,0 +1,42 @@
+# CLAUDE.md
+
+## Project
+Team Board – a shared task board (To do / Doing / Done) for student project teams. Full spec: `docs/PRD.md`.
+
+## Tech stack
+- Frontend: React 19 + Vite + TypeScript (`/client`), plain CSS (no UI library)
+- Backend: Node.js + Express 5 + TypeScript (`/server`), CommonJS output
+- Database: Prisma 6 ORM, SQLite locally (`server/prisma/schema.prisma`)
+- Validation: zod (server)
+- Repo: npm workspaces `client`, `server`
+
+## Commands
+```bash
+npm install                                   # install all workspaces (also runs prisma generate)
+cp .env.example server/.env                   # first time only
+npm run db:migrate                            # apply Prisma migrations (server/prisma)
+npm run dev                                   # client http://localhost:5173 + server http://localhost:3001
+npm run lint                                  # TypeScript type check (tsc --noEmit) in both workspaces
+npm run build                                 # build server (dist/) and client (dist/)
+```
+There are no tests yet (added in Session 4).
+
+## Project structure
+- `server/src/app.ts` – Express app (no `listen`); `server/src/index.ts` – starts the server
+- `server/src/routes/` – one router per resource (`tasks.ts`)
+- `server/src/schemas.ts` – zod schemas; `server/src/db.ts` – Prisma client
+- `client/src/api.ts` – all `fetch` calls; `client/src/App.tsx` – board page; components in `client/src/*.tsx`
+- `docs/` – PRD and notes
+
+## Conventions
+- TypeScript strict mode; no `any`.
+- Validate every request body with zod in the route. Errors: `{ "error": "<message>" }` with the right HTTP status (400 invalid input, 404 not found).
+- The client calls the API only through `client/src/api.ts` using relative `/api/...` URLs (Vite proxies to the server).
+- React components in PascalCase files; other files camelCase.
+
+## Workflow rules for the agent
+- For any change bigger than one file: propose a plan first and wait for approval.
+- Only implement what is asked. List suggestions separately.
+- Never commit directly to `main`; never run `git push --force`.
+- Never read, print or commit `.env` files or secrets.
+- If something is unclear in the PRD, ask instead of guessing.
