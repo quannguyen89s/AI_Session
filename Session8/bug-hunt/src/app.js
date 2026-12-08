@@ -17,13 +17,16 @@ app.get("/api/tasks", (req, res) => {
   let result = tasks;
 
   if (req.query.q) {
-    result = result.filter((t) => t.title.includes(req.query.q));
+    const q = String(req.query.q).toLowerCase();
+    result = result.filter((t) => t.title.toLowerCase().includes(q));
   }
   if (req.query.done !== undefined) {
-    result = result.filter((t) => t.done == Boolean(req.query.done));
+    // Query values are strings: Boolean("false") is true, so compare the text.
+    const done = req.query.done === "true";
+    result = result.filter((t) => t.done === done);
   }
 
-  const start = page * limit;
+  const start = (page - 1) * limit; // pages are 1-based
   res.json({ total: result.length, items: result.slice(start, start + limit) });
 });
 
@@ -47,6 +50,7 @@ app.delete("/api/tasks/:id", (req, res) => {
   if (!req.userId) return res.status(401).json({ error: "Sign in first" });
   const idx = tasks.findIndex((t) => t.id === Number(req.params.id));
   if (idx === -1) return res.status(404).json({ error: "Not found" });
+  if (tasks[idx].ownerId !== req.userId) return res.status(403).json({ error: "Forbidden" });
   tasks.splice(idx, 1);
   res.status(204).end();
 });

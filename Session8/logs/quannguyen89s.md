@@ -49,3 +49,11 @@
 - **What I checked:** each regression test failed before and passed after; Semgrep 0, npm audit 0; curl probes.
 - **What was wrong / what I changed:** neither Semgrep nor npm audit reported the worst issue – it was found by probing the API with a 20-digit id, which returned Prisma's error **with our file path and source lines**. Rejected a `NODE_ENV`-based fix (fails open if the variable is missing) and `npm audit fix --force` (Prisma 7 breaking upgrade).
 - **What I learned:** scanners find patterns; probing the running API with hostile input found the real leak.
+
+### 2026-12-08 – Session 8: AI review + bug hunt
+- **Goal:** AI review of the security PR; find the 5 seeded bugs with reproduce → isolate → hypothesise → fix → test.
+- **Key prompt(s):** "Bug: <symptom>. Steps to reproduce: <steps>. First write a failing test that reproduces this. Do not fix anything yet."
+- **What the agent did:** 5 reproduction tests (all red), then root-cause fixes; AI review with 6 findings, 4 fixed.
+- **What I checked:** red → green per bug; the original tests passed with all bugs present.
+- **What was wrong / what I changed:** first hypothesis for bug #3 (only `Boolean("false")`) did not explain *zero* results – bug #1 (pagination) was hiding it. One AI review finding (regex allows ids > MAX_ID) was wrong because it ignored the next line.
+- **What I learned:** fix bugs one at a time, in dependency order, or one bug masks another.

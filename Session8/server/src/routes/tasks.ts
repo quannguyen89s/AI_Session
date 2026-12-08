@@ -53,13 +53,13 @@ tasksRouter.put('/:id', async (req, res) => {
     res.status(400).json({ error: parsed.error.issues[0].message });
     return;
   }
-  const existing = await prisma.task.findUnique({ where: { id } });
-  if (!existing) {
+  // updateMany instead of findUnique + update: no race where a concurrent delete turns 404 into 500.
+  const { count } = await prisma.task.updateMany({ where: { id }, data: parsed.data });
+  if (count === 0) {
     res.status(404).json({ error: 'Task not found' });
     return;
   }
-  const task = await prisma.task.update({ where: { id }, data: parsed.data });
-  res.json(task);
+  res.json(await prisma.task.findUnique({ where: { id } }));
 });
 
 tasksRouter.delete('/:id', async (req, res) => {

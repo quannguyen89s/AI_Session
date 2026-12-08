@@ -1,6 +1,6 @@
-# Team Board – Session 7 (Secure AI Code)
+# Team Board – Session 8 (Code Review & Debugging)
 
-Shared task board for student project teams. Spec: [`docs/PRD.md`](docs/PRD.md) · Agent context: [`CLAUDE.md`](CLAUDE.md) · Lab notes: [`lab07-notes.md`](lab07-notes.md)
+Shared task board for student project teams. Spec: [`docs/PRD.md`](docs/PRD.md) · Agent context: [`CLAUDE.md`](CLAUDE.md) · Lab notes: [`lab08-notes.md`](lab08-notes.md)
 
 ## Stack
 React 19 + Vite + TypeScript (`client/`) · Express 5 + TypeScript (`server/`) · Prisma 6 + SQLite · zod · npm workspaces
@@ -30,7 +30,7 @@ Other commands: `npm run lint` (type check), `npm run build`.
 
 ## Tests
 ```bash
-npm test                        # 45 unit + API tests (Vitest, Supertest, Testing Library)
+npm test                        # 46 unit + API tests (Vitest, Supertest, Testing Library)
 npx playwright install chromium # first time only
 npm run test:e2e                # Playwright: main flow + axe accessibility (desktop & 375 px)
 ```
@@ -50,4 +50,4 @@ CI: `.github/workflows/ci.yml` runs lint, unit/API and E2E tests on every PR.
 
 Invalid input → `400 { "error": "..." }`. Unexpected errors → `500 { "error": "Internal error" }` (no details).
 
-Security: see [`docs/security-report.md`](docs/security-report.md).
+Security: see [`docs/security-report.md`](docs/security-report.md). Review study: [`docs/review-comparison.md`](docs/review-comparison.md). Bug hunt: [`docs/bug-hunt.md`](docs/bug-hunt.md) (`cd bug-hunt && npm install && npm test`).

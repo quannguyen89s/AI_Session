@@ -12,6 +12,12 @@ describe('S7-1 no internal details in error responses', () => {
     expect(res.body).toEqual({ error: 'Internal error' });
   });
 
+  it('returns 413 "Request body too large" for a body over the 100 kB limit', async () => {
+    const res = await request(app).post('/api/tasks').send({ title: 'Big', description: 'x'.repeat(200_000) });
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ error: 'Request body too large' });
+  });
+
   it('returns a generic 400 for malformed JSON', async () => {
     const res = await request(app).post('/api/tasks').set('Content-Type', 'application/json').send('{bad');
     expect(res.status).toBe(400);

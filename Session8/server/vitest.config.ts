@@ -8,5 +8,7 @@ export default defineConfig({
     setupFiles: ['./tests/setup.ts'],
     // All test files share one SQLite file, so they must not run in parallel.
     fileParallelism: false,
+    // Undo vi.spyOn mocks after each test so a mocked Prisma method cannot leak into later tests.
+    restoreMocks: true,
   },
 });
