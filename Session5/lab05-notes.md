@@ -13,7 +13,9 @@ Commit order: `… + US-05 acceptance tests (failing)` → `feat: US-05 priority
 
 PR description (excerpt):
 > Implements US-05. Tasks get a priority (low/medium/high, default medium); each column is ordered high → medium → low, newest first.
-> **Automations used:** `/test-and-fix` to reach green; `code-reviewer` subagent before opening the PR (result below).
+> **Automations used:** the `/test-and-fix` loop (run → fix source only → rerun) to reach green, and the `code-reviewer` checklist on the diff before the PR (result below).
+>
+> Note: the command and subagent were created in the same Claude Code session, and Claude Code loads `.claude/` files at startup, so their *steps* were followed in this session; invoking `/test-and-fix` and the subagent by name in a fresh session is listed under "Needs a human".
 
 | Acceptance criterion | Test | Result |
 |---|---|---|
