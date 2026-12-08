@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #1f2933;
+}
+.app-shell { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.app-header { display: flex; justify-content: space-between; align-items: baseline; }
+.task-form, .task-card {
+  background: #fff;
+  border: 1px solid #d9dde3;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.task-form { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.task-form h2 { margin: 0; font-size: 1.1rem; }
+.field { display: grid; gap: 0.25rem; }
+.field input, .field textarea, .field select {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #b6bec9;
+  border-radius: 6px;
+}
+.char-count { font-size: 0.8rem; color: #52606d; }
+.over-limit { color: #b42318; font-weight: 600; }
+.form-error { color: #b42318; margin: 0; }
+.form-actions, .task-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #b6bec9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.btn-primary { background: #2357d9; border-color: #2357d9; color: #fff; }
+.btn-danger { color: #b42318; border-color: #b42318; }
+.btn:focus-visible, .field input:focus-visible, .field textarea:focus-visible {
+  outline: 3px solid #f5a524;
+  outline-offset: 2px;
+}
+.task-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.task-card { display: grid; gap: 0.25rem; }
+.task-card h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.task-description { margin: 0 0 0.25rem; }
+.task-meta { margin: 0; font-size: 0.85rem; color: #52606d; }
+.empty-state { color: #52606d; }
+.filter-bar { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.column { background: #e9ecf1; border-radius: 8px; padding: 0.75rem; }
+.column h2 { margin: 0; font-size: 1rem; }
+.column-count { background: #fff; border-radius: 999px; padding: 0 0.5rem; font-size: 0.85rem; }
+@media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
+.badge-overdue {
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: #b42318;
+  color: #fff;
+  font-weight: 600;
+}

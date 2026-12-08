@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @default("")
+  assignee    String?
+  status      String   @default("todo") // todo | doing | done (validated by zod)
+  dueDate     String? // YYYY-MM-DD (validated by zod); a plain date avoids time-zone shifts
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
