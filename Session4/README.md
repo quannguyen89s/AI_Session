@@ -1,6 +1,6 @@
-# Team Board – Session 3 (Plan → Build → Verify)
+# Team Board – Session 4 (Testing with AI)
 
-Shared task board for student project teams. Spec: [`docs/PRD.md`](docs/PRD.md) · Agent context: [`CLAUDE.md`](CLAUDE.md) · Lab notes: [`lab03-notes.md`](lab03-notes.md)
+Shared task board for student project teams. Spec: [`docs/PRD.md`](docs/PRD.md) · Agent context: [`CLAUDE.md`](CLAUDE.md) · Lab notes: [`lab04-notes.md`](lab04-notes.md)
 
 ## Stack
 React 19 + Vite + TypeScript (`client/`) · Express 5 + TypeScript (`server/`) · Prisma 6 + SQLite · zod · npm workspaces
@@ -17,12 +17,20 @@ npm run dev                     # client http://localhost:5173, API http://local
 
 Other commands: `npm run lint` (type check), `npm run build`.
 
+## Tests
+```bash
+npm test                        # 29 unit + API tests (Vitest, Supertest, Testing Library)
+npx playwright install chromium # first time only
+npm run test:e2e                # 1 Playwright E2E test of the main flow
+```
+CI: `.github/workflows/ci.yml` runs lint, unit/API and E2E tests on every PR.
+
 ## API
 | Method | Path | Body | Success |
 |--------|------|------|---------|
 | GET | `/api/tasks` | – | 200 `Task[]` (newest first) |
 | GET | `/api/tasks/:id` | – | 200 `Task` · 404 |
-| POST | `/api/tasks` | `{ title, description?, assignee?, status? }` | 201 `Task` |
+| POST | `/api/tasks` | `{ title, description?, assignee?, status?, dueDate? }` | 201 `Task` |
 | PUT | `/api/tasks/:id` | same as POST | 200 `Task` · 404 |
 | PATCH | `/api/tasks/:id/status` | `{ status: "todo" \| "doing" \| "done" }` | 200 `Task` · 404 |
 | DELETE | `/api/tasks/:id` | – | 204 · 404 |

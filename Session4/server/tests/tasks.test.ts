@@ -81,10 +81,11 @@ describe('PATCH /api/tasks/:id/status', () => {
 });
 
 describe('DELETE /api/tasks/:id', () => {
-  it('deletes a task', async () => {
+  it('deletes a task so that it can no longer be fetched', async () => {
     const task = await createTask();
     const res = await request(app).delete(`/api/tasks/${task.id}`);
     expect(res.status).toBe(204);
+    expect((await request(app).get(`/api/tasks/${task.id}`)).status).toBe(404);
   });
 
   it('returns 404 when deleting an unknown task', async () => {

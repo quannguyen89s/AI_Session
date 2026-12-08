@@ -17,3 +17,11 @@
 - **What I checked:** with tasks for Lan and Minh, filter "Lan" shows only Lan's tasks; "prd" matches "Write PRD"; a non-matching search shows "No tasks" in each column.
 - **What was wrong / what I changed:** the first idea was a server query (`GET /api/tasks?assignee=`). For ≤ 100 tasks per team this is unnecessary – filtering on the client is simpler and instant. Kept it client-side.
 - **What I learned:** "smallest change" often means *not* touching the server.
+
+### 2026-12-08 – Session 4: test setup + US-04 test-first
+- **Goal:** Vitest/Supertest/Testing Library/Playwright + CI, then US-04 (due date, overdue badge) built test-first.
+- **Key prompt(s):** "Implement US-04 so that the tests in server/tests/due-date.test.ts and client/src/__tests__/overdue.test.tsx pass. You must NOT modify the test files."
+- **What the agent did:** `dueDate String?` column + migration, `z.iso.date()` validation, `dates.ts` (`isOverdue`), date input in the form, "Overdue" badge.
+- **What I checked:** commit `test: US-04 acceptance tests (failing)` is before `feat: US-04 ...`; 6 failing tests turned green; diff has no special-casing of test data (`2026-10-01` appears only in tests).
+- **What was wrong / what I changed:** (1) the first test setup used `prisma migrate reset`, which Prisma refuses to run from an AI agent without explicit user consent – replaced with "delete test.db + `prisma migrate deploy`" (no destructive command needed). (2) The E2E test found two inputs labelled "Assignee" (form + filter) → renamed the filter label. (3) Weak test: "deletes a task" only checked the 204 status – now also checks that GET returns 404.
+- **What I learned:** E2E tests with label locators double as an accessibility check.

@@ -7,6 +7,7 @@ Team Board – a shared task board (To do / Doing / Done) for student project te
 - Frontend: React 19 + Vite + TypeScript (`/client`), plain CSS (no UI library)
 - Backend: Node.js + Express 5 + TypeScript (`/server`), CommonJS output
 - Database: Prisma 6 ORM, SQLite locally (`server/prisma/schema.prisma`)
+- Tests: Vitest + Supertest (`server/tests`), Vitest + Testing Library + jsdom (`client/src/__tests__`), Playwright E2E (`/e2e`)
 - Validation: zod (server)
 - Repo: npm workspaces `client`, `server`
 
@@ -18,8 +19,10 @@ npm run db:migrate                            # apply Prisma migrations (server/
 npm run dev                                   # client http://localhost:5173 + server http://localhost:3001
 npm run lint                                  # TypeScript type check (tsc --noEmit) in both workspaces
 npm run build                                 # build server (dist/) and client (dist/)
+npm test                                      # unit + API tests (server uses a separate prisma/test.db)
+npm run test:e2e                              # Playwright; starts both servers itself with prisma/e2e.db
 ```
-There are no tests yet (added in Session 4).
+First E2E run: `npx playwright install chromium`.
 
 ## Project structure
 - `server/src/app.ts` – Express app (no `listen`); `server/src/index.ts` – starts the server
@@ -40,6 +43,10 @@ There are no tests yet (added in Session 4).
 - Never commit directly to `main`; never run `git push --force`.
 - Never read, print or commit `.env` files or secrets.
 - If something is unclear in the PRD, ask instead of guessing.
+- Never change tests to make them pass without asking. If a test looks wrong, stop and explain why.
+- New stories are built test-first: acceptance tests are committed (red) before the implementation.
+- Never run `prisma migrate reset`; tests recreate their own DB file with `prisma migrate deploy`.
+- E2E tests use role/label locators (`getByRole`, `getByLabel`), never CSS classes.
 - One user story per branch (`feat/us-XX-<name>`) and per PR; use `.github/pull_request_template.md`.
 - Before saying a story is done: run `npm run lint`, start `npm run dev`, and check every acceptance criterion of the story.
 - When a dependency or script changes, test the README setup from a clean `npm install` (Session 3 lesson: Prisma client was not generated).
