@@ -5,3 +5,13 @@ dist/
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+test-results/
+playwright-report/
+coverage/
+semgrep.txt
+.playwright-mcp/
