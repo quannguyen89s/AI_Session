@@ -11,7 +11,8 @@ test('create a task, move it across the board, then delete it', async ({ page })
   const todo = page.getByRole('region', { name: /To do/ });
   await expect(todo.getByRole('heading', { name: title })).toBeVisible();
 
-  await todo.getByRole('button', { name: 'Doing →' }).click();
+  // Scope to this test's own card: the E2E database keeps tasks from earlier runs.
+  await todo.getByRole('listitem').filter({ hasText: title }).getByRole('button', { name: 'Doing →' }).click();
   const doing = page.getByRole('region', { name: /Doing/ });
   await expect(doing.getByRole('heading', { name: title })).toBeVisible();
 

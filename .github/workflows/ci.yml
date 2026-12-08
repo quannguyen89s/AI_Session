@@ -9,7 +9,7 @@ permissions:
 
 env:
   # Only the newest session folder is the "live" project; older folders are lab snapshots.
-  PROJECT_DIR: Session9
+  PROJECT_DIR: Session10
 
 jobs:
   test:

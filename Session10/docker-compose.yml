@@ -1,0 +1,14 @@
+# Local PostgreSQL for development and tests (production uses Neon/Supabase).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: teamboard
+      POSTGRES_PASSWORD: teamboard # local-only dummy credential
+      POSTGRES_DB: teamboard
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

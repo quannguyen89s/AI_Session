@@ -1,0 +1,19 @@
+# Render Blueprint for the API. In this course repo the project lives in a sub-folder, hence rootDir.
+services:
+  - type: web
+    name: team-board-api
+    runtime: node
+    plan: free
+    rootDir: Session10
+    buildCommand: npm ci && npm run build -w server && npm run db:deploy -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL # Neon/Supabase connection string – set in the dashboard, never in git
+        sync: false
+      - key: CORS_ORIGIN # e.g. https://team-board.vercel.app
+        sync: false
+      - key: LOG_LEVEL
+        value: info

@@ -37,7 +37,7 @@ First E2E run: `npx playwright install chromium`.
 ## Conventions
 - TypeScript strict mode; no `any`.
 - Validate every request body with zod in the route. Errors: `{ "error": "<message>" }` with the right HTTP status (400 invalid input, 404 not found).
-- The client calls the API only through `client/src/api.ts` using relative `/api/...` URLs (Vite proxies to the server).
+- The client calls the API only through `client/src/api.ts`: relative `/api/...` in dev (Vite proxy), prefixed with `VITE_API_URL` in production builds.
 - React components in PascalCase files; other files camelCase.
 - Use only the tokens in `client/src/styles/tokens.css` for colours, font sizes and spacing (no raw hex values in `styles.css`).
 - Every input has a visible `<label>`; keep `npm run test:e2e` (includes the axe WCAG A/AA check at desktop and 375 px) green.
