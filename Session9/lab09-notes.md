@@ -30,9 +30,12 @@ Rehearsed locally (DB stopped without warning). Postmortem: [`docs/postmortem-dr
 ## Part D – Docs
 - [`docs/runbook.md`](docs/runbook.md) – run, deploy, roll back, env vars, known issues
 - [`docs/postmortem-drill.md`](docs/postmortem-drill.md) – blameless, timeline, action items
+- [`docs/demo-day.pdf`](docs/demo-day.pdf) – eight-slide rehearsal deck for the Session 9 version, with [editable HTML](docs/demo-day.html)
 
 ## Verification
 `npm run lint` ✅ · `npm test` → 52 passed (38 server + 14 client) ✅ · `npm run test:e2e` → 4 passed ✅ · Semgrep 0 · npm audit 0
+
+Follow-up (2026-12-09): the production build, all 52 unit/API tests and all four Chromium tests passed again against a temporary PostgreSQL 17 database.
 
 ## Exit ticket – Demo Day run-sheet (draft)
 | Part | Who | Backup |

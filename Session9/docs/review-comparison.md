@@ -3,7 +3,7 @@
 > Mini research question: **How does AI code review compare with human code review on our real code?**
 
 ## 1. Setup
-- PR reviewed: the Session 7 security PR (`sec/scan-and-fix`: diff `Session6 → Session7`, server code + tests + CI workflow, ≈ 180 lines).
+- Changes reviewed: the Session 7 security diff (`Session6 → Session7`, server code, tests and CI workflow, ≈ 180 lines). The cross-team GitHub PR is pending.
 - Human reviewers: `[TODO – the paired team]`; time spent: `[TODO]`.
 - AI reviewer: Claude Code with the lab prompt + our `code-reviewer` checklist (story = security findings #1–#5 in `docs/security-report.md`); time spent ≈ 5 min.
 

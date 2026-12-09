@@ -55,4 +55,6 @@ Invalid input → `400 { "error": "..." }`. Unexpected errors → `500 { "error"
 
 Operations: [`docs/runbook.md`](docs/runbook.md) (deploy, rollback, env vars) · [`docs/postmortem-drill.md`](docs/postmortem-drill.md). `GET /health` → `{ status, db }`.
 
+Demo Day rehearsal slides: [`docs/demo-day.pdf`](docs/demo-day.pdf).
+
 Security: see [`docs/security-report.md`](docs/security-report.md). Review study: [`docs/review-comparison.md`](docs/review-comparison.md).
