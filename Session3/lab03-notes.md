@@ -9,7 +9,7 @@ Stories implemented: **US-02** (board columns & move) and **US-03** (filter & se
 | Implementation | Default (ask before edits) | small steps, read every diff |
 | `npm install` / migrations | Default – read every command | changes dependencies |
 
-## PR 1 – `feat/us-02-board-columns`
+## PR 1 draft – `feat/us-02-board-columns`
 **What & why:** Implements US-02. Tasks are shown in To do / Doing / Done columns with counts; ← / → buttons move a task; status is stored on the server via `PATCH /api/tasks/:id/status`.
 
 **How it was built:** Claude Code, plan mode: yes. Plan in `docs/notes/us-02.md`.
@@ -24,7 +24,7 @@ Stories implemented: **US-02** (board columns & move) and **US-03** (filter & se
 
 **Also fixed:** `postinstall: prisma generate` (server crashed after a clean install).
 
-## PR 2 – `feat/us-03-filter-search`
+## PR 2 draft – `feat/us-03-filter-search`
 **What & why:** Implements US-03. Assignee dropdown + title search, filtering on the client.
 
 | Criterion | Result |
@@ -33,7 +33,7 @@ Stories implemented: **US-02** (board columns & move) and **US-03** (filter & se
 | Search "prd" → only "Write PRD" (case-insensitive) | ✅ |
 | No match → each column shows "No tasks" | ✅ |
 
-## Diff-reading checklist (both PRs)
+## Diff-reading checklist (both changes)
 - [x] Code does what the story says and nothing more (drag-and-drop rejected)
 - [x] No debug `console.log`s or commented-out code
 - [x] Empty/invalid input handled (400 for bad status/id, 404 for unknown id)

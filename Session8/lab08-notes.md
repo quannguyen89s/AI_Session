@@ -2,7 +2,7 @@
 
 | Part | Output |
 |------|--------|
-| A – Human vs AI review | [`docs/review-comparison.md`](docs/review-comparison.md): AI review of the Session 7 security PR – 6 findings, 5 valid, 4 fixed in this folder (+1 test); human column to fill in with the paired team |
+| A – Human vs AI review | [`docs/review-comparison.md`](docs/review-comparison.md): AI review of the Session 7 security changes – 6 findings, 5 valid, 4 fixed in this folder (+1 test); human column to fill in with the paired team |
 | B – Bug hunt | [`docs/bug-hunt.md`](docs/bug-hunt.md): 5/5 bugs, failing tests first ([`bug-hunt/tests/bugs.test.js`](bug-hunt/tests/bugs.test.js)), fixes in `bug-hunt/src/` |
 | C – Heuristics | §5 of the review report |
 
