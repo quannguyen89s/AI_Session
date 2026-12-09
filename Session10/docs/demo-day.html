@@ -44,37 +44,38 @@
   <div class="cols" style="grid-template-columns: 1.4fr 1fr; align-items: start;">
     <img src="screenshots/board-desktop.png" alt="Team Board with three columns">
     <ul>
-      <li>To do → Doing → Done, one click</li>
-      <li>Assignee filter + search</li>
-      <li>Due dates & Overdue badge</li>
-      <li>Priority-sorted columns</li>
-      <li>No sign-up: share one URL</li>
+      <li>Three columns ordered by task priority</li>
+      <li>Assignee filter, search and due dates</li>
+      <li>Sign-in and owner-only task edits</li>
+      <li>Comment threads on tasks</li>
+      <li>Draft a task from a public GitHub issue</li>
     </ul>
   </div>
   <span class="num">2 / 8</span>
 </section>
 <section class="title">
   <h2>Live demo</h2>
-  <p class="lead">Public URL: [TODO Vercel URL]</p>
+  <p class="lead">Follow a weekly report from assignment to review</p>
   <ol>
-    <li>Add "Viết báo cáo tuần" – Lan – High – due tomorrow</li>
-    <li>It appears at the top of <b>To do</b></li>
-    <li>Move to <b>Doing</b> → <b>Done</b>; reload – still there</li>
-    <li>Filter "Lan"; search "báo cáo"</li>
+    <li>Sign in, add a high-priority task for Lan and move it to <b>Doing</b>.</li>
+    <li>Post a comment and reload to see the saved discussion.</li>
+    <li>Switch accounts to show who can edit the card.</li>
+    <li>Preview an issue from GitHub and review the draft.</li>
   </ol>
-  <p style="color: var(--muted)">Backup: 2-minute screen recording.</p>
+  <p style="color: var(--muted)">The course submission needs a public URL. The backup recording uses a local demo.</p>
   <span class="num">3 / 8</span>
 </section>
 <section>
   <h2>Architecture</h2>
-<pre>Browser ── React 19 + Vite SPA (Vercel)
-              │  fetch  VITE_API_URL/api/tasks
-              ▼
-           Express 5 API (Render)   zod · CORS allow-list · pino JSON logs · /health
-              │  Prisma 6
-              ▼
-           PostgreSQL (Neon / Supabase)</pre>
-  <p>Decisions: npm workspaces monorepo · no auth in v1 (accepted risk) · client-side filtering · fail-fast env config · generic errors + request id</p>
+<pre>React + Vite SPA (Vercel target)
+   │  HTTPS with a session token
+   ▼
+Express API (Render target) ───────► GitHub Issues API
+   │  Prisma                         Public issue previews
+   ▼
+PostgreSQL
+   Tasks, comments, users and sessions</pre>
+  <p>The server validates input and checks task or comment ownership when it writes to the database.</p>
   <span class="num">4 / 8</span>
 </section>
 <section>
@@ -82,7 +83,7 @@
   <div class="cols">
     <div>
       <div class="box"><h3>CLAUDE.md</h3><p>one rule per lesson: test-first, never edit tests to pass, security & ops rules</p></div><br>
-      <div class="box"><h3>Plan mode + small PRs</h3><p>one story per branch, plan reviewed before edits</p></div><br>
+      <div class="box"><h3>Plan mode</h3><p>Board-column plan and checks</p></div><br>
       <div class="box"><h3>Automations</h3><p>/test-and-fix · read-only code-reviewer subagent · Playwright MCP</p></div>
     </div>
     <div>
@@ -90,7 +91,7 @@
       <ul>
         <li>README broken on clean install → found by re-installing</li>
         <li>Two inputs labelled "Assignee" → E2E test</li>
-        <li>500 leaked our source code → probing with a 20-digit id</li>
+        <li>A 500 error leaked a path. We added a regression test.</li>
         <li>Express 5 swallowed listen errors → incident drill</li>
       </ul>
     </div>
@@ -100,14 +101,14 @@
 <section>
   <h2>Quality</h2>
   <div class="stats">
-    <div><span class="stat">52</span><p>unit + API tests</p></div>
-    <div><span class="stat">4</span><p>E2E incl. axe a11y</p></div>
-    <div><span class="stat">0</span><p>Semgrep / npm audit findings (from 2 / 4)</p></div>
+    <div><span class="stat">57</span><p>unit and API tests</p></div>
+    <div><span class="stat">5</span><p>browser tests, including axe</p></div>
+    <div><span class="stat">5</span><p>security findings fixed in Lab 07</p></div>
     <div><span class="stat">5/5</span><p>bug-hunt bugs fixed test-first</p></div>
   </div>
   <ul style="margin-top: 32px">
-    <li>CI: audit → type check → tests → E2E on Postgres → Semgrep; actions pinned to SHAs</li>
-    <li>Security: generic errors + request id, strict id parsing, CORS allow-list</li>
+    <li>CI runs type checks, tests, dependency audit and Semgrep.</li>
+    <li>API tests cover permissions and session revocation.</li>
     <li>Drill lesson: an empty log was the clue – observability is part of the product</li>
   </ul>
   <span class="num">6 / 8</span>
@@ -116,19 +117,16 @@
   <h2>Team</h2>
   <table>
     <tr><th>Member</th><th>Role(s)</th><th>Main work</th></tr>
-    <tr><td>@quannguyen89s</td><td>Tech lead</td><td>[TODO]</td></tr>
-    <tr><td>[TODO]</td><td>Product / Spec owner</td><td>[TODO]</td></tr>
-    <tr><td>[TODO]</td><td>QA / Test lead</td><td>[TODO]</td></tr>
-    <tr><td>[TODO]</td><td>Security & DevOps lead</td><td>[TODO]</td></tr>
-    <tr><td>[TODO]</td><td>Reviewer</td><td>[TODO]</td></tr>
+    <tr><td>@quannguyen89s</td><td>Tech lead, Sessions 1–5</td><td>Scaffold, board work and PostgreSQL release commits</td></tr>
   </table>
+  <p style="color: var(--muted)">The remaining role assignments and PR links need team confirmation.</p>
   <span class="num">7 / 8</span>
 </section>
 <section>
   <h2>Next steps</h2>
   <ul>
-    <li>Shared board password / simple auth before real use</li>
-    <li>Comments on tasks (US-06), drag-and-drop</li>
+    <li>Invite-only membership for a real team pilot</li>
+    <li>Drag-and-drop between columns</li>
     <li>Uptime monitor on /health</li>
     <li><b>EXE101:</b> a teacher view – progress of every team in a class on one screen</li>
   </ul>

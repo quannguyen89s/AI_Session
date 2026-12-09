@@ -107,3 +107,8 @@ What stops it: permission prompts (default mode) and the model's judgement. In a
 ## 5. Prevention
 - CI (`.github/workflows/ci.yml`): `npm audit --audit-level=high` in the test job + `security` job running `semgrep scan --config auto --error` (start non-required; now 0 findings so it can be made required).
 - New **Security rules** in `CLAUDE.md` (see that file).
+# Final scope follow-up
+
+The Demo Day update adds authenticated API routes and owner checks for tasks and comments. The server hashes passwords with per-user salts and stores session-token digests. GitHub import validates a public issue URL, uses the fixed GitHub API host, rejects redirects and sends plain-text fields to an editable draft. The new API tests cover anonymous access, logout revocation, denied mutations and import validation. The scan figures above describe Lab 07.
+
+On 2026-12-09, Semgrep 1.188.0 with `p/default` ran 261 rules across 69 targets, including the new source files, and found zero findings. `npm audit --audit-level=high` reported zero vulnerabilities after a clean install.
