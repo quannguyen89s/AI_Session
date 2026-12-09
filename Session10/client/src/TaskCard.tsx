@@ -1,14 +1,19 @@
+import { useId, useState } from 'react';
+import { Comments } from './Comments';
 import { isOverdue } from './dates';
 import { PRIORITY_LABELS, STATUSES, STATUS_LABELS, type Task, type TaskStatus } from './types';
 
 interface TaskCardProps {
   task: Task;
+  userId: number;
   onMove: (task: Task, status: TaskStatus) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
 }
 
-export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
+export function TaskCard({ task, userId, onMove, onEdit, onDelete }: TaskCardProps) {
+  const [showComments, setShowComments] = useState(false);
+  const commentsId = useId();
   const index = STATUSES.indexOf(task.status);
   const prev = STATUSES[index - 1];
   const next = STATUSES[index + 1];
@@ -23,7 +28,7 @@ export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
         {task.dueDate && <> · Due {task.dueDate}</>}
         {isOverdue(task) && <span className="badge-overdue">Overdue</span>}
       </p>
-      <div className="task-actions">
+      {task.ownerId === userId && <div className="task-actions">
         {prev && (
           <button type="button" className="btn" onClick={() => onMove(task, prev)}>
             ← {STATUS_LABELS[prev]}
@@ -45,6 +50,13 @@ export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
         >
           Delete
         </button>
+      </div>}
+      <button className="btn comments-toggle" type="button" aria-expanded={showComments}
+        aria-controls={commentsId} onClick={() => setShowComments(!showComments)}>
+        Comments
+      </button>
+      <div id={commentsId} hidden={!showComments}>
+        {showComments && <Comments taskId={task.id} userId={userId} />}
       </div>
     </li>
   );

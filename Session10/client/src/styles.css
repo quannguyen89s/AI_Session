@@ -20,6 +20,10 @@ h3 { font-size: var(--font-size-body); margin: 0; }
   margin-bottom: var(--space-4);
 }
 .app-summary { color: var(--color-gray-600); }
+.app-header, .account-summary { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.account-summary { display: flex; align-items: baseline; }
+.auth-shell { max-width: 26rem; padding-top: var(--space-6); }
+.auth-shell h1 { margin-bottom: var(--space-4); }
 .layout { display: grid; gap: var(--space-4); }
 @media (min-width: 1024px) {
   .layout { grid-template-columns: 300px 1fr; align-items: start; }
@@ -86,6 +90,17 @@ h3 { font-size: var(--font-size-body); margin: 0; }
 .task-card h3 { overflow-wrap: anywhere; }
 .task-description { margin: 0; overflow-wrap: anywhere; }
 .task-meta { margin: 0; font-size: var(--font-size-small); color: var(--color-gray-600); }
+.comments-toggle { justify-self: start; margin-top: var(--space-2); }
+.comments, .comment-form, .comment-list {
+  display: grid;
+  gap: var(--space-2);
+}
+.comments { margin-top: var(--space-2); }
+.comment-list { list-style: none; padding: 0; margin: 0; }
+.comment-list li { border-top: 1px solid var(--color-gray-200); padding-top: var(--space-2); }
+.comment-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: var(--space-1) 0 var(--space-2); }
+.issue-import summary { cursor: pointer; }
+.issue-import > :not(summary) { margin-top: var(--space-2); }
 .empty-state { color: var(--color-gray-600); }
 
 .badge-priority, .badge-overdue {

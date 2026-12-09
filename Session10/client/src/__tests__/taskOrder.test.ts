@@ -6,6 +6,7 @@ import type { Task, TaskPriority } from '../types';
 function task(id: number, priority: TaskPriority, createdAt: string): Task {
   return {
     id,
+    ownerId: 1,
     title: `Task ${id}`,
     description: '',
     assignee: null,

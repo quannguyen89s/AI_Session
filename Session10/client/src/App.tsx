@@ -1,24 +1,87 @@
 import { useEffect, useState } from 'react';
-import { api } from './api';
+import { api, clearSession, hasSession, SESSION_EXPIRED } from './api';
+import { SignIn } from './SignIn';
 import { TaskCard } from './TaskCard';
 import { isOverdue } from './dates';
 import { TaskForm } from './TaskForm';
 import { sortByPriority } from './taskOrder';
-import { STATUSES, STATUS_LABELS, type Task, type TaskInput, type TaskStatus } from './types';
+import { STATUSES, STATUS_LABELS, type Task, type TaskInput, type TaskStatus, type User } from './types';
 
 export function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [checking, setChecking] = useState(hasSession);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  async function checkSession() {
+    setChecking(true);
+    setError(null);
+    try {
+      setUser(await api.currentUser());
+    } catch (err) {
+      if (hasSession()) setError(err instanceof Error ? err.message : 'Could not check your session');
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  useEffect(() => {
+    function sessionExpired() {
+      setUser(null);
+      setNotice('Your session ended. Sign in again to continue.');
+    }
+    window.addEventListener(SESSION_EXPIRED, sessionExpired);
+    if (hasSession()) void checkSession();
+    return () => window.removeEventListener(SESSION_EXPIRED, sessionExpired);
+  }, []);
+
+  if (checking || error) {
+    return (
+      <main className="app-shell auth-shell">
+        <h1>Team Board</h1>
+        {checking ? <p role="status">Checking your session…</p> : (
+          <>
+            <p role="alert" className="form-error">{error}</p>
+            <div className="form-actions">
+              <button className="btn btn-primary" onClick={() => void checkSession()}>Retry</button>
+              <button className="btn" onClick={() => { clearSession(); setError(null); }}>Return to sign in</button>
+            </div>
+          </>
+        )}
+      </main>
+    );
+  }
+  if (!user) return <SignIn notice={notice} onSignIn={(account) => { setNotice(null); setUser(account); }} />;
+  return <Board key={user.id} user={user} onSignOut={() => { clearSession(); setUser(null); }} />;
+}
+
+function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [assigneeFilter, setAssigneeFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
-    api
-      .listTasks()
-      .then(setTasks)
-      .catch((err: Error) => setError(err.message));
+    let current = true;
+    api.listTasks()
+      .then((items) => { if (current) setTasks(items); })
+      .catch((err: Error) => { if (current) setError(err.message); });
+    return () => { current = false; };
   }, []);
+
+  async function signOut() {
+    setSigningOut(true);
+    try {
+      await api.signOut();
+      onSignOut();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not sign out. Try again.');
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   function replaceTask(updated: Task) {
     setTasks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
@@ -66,16 +129,20 @@ export function App() {
     <div className="app-shell">
       <header className="app-header">
         <h1>Team Board</h1>
-        <span className="app-summary">
-          {tasks.length} tasks · {overdueCount} overdue
-        </span>
+        <div className="account-summary">
+          <span className="app-summary">{tasks.length} tasks · {overdueCount} overdue</span>
+          <span className="task-meta">{user.username}</span>
+          <button className="btn" onClick={() => void signOut()} disabled={signingOut}>Sign out</button>
+        </div>
       </header>
       <div className="layout">
         <aside className="sidebar" aria-label="Task form and filters">
         <TaskForm
+          key={editingTask?.id ?? 'new'}
           editingTask={editingTask}
           onSubmit={handleSubmit}
           onCancelEdit={() => setEditingTask(null)}
+          onPreviewIssue={api.previewIssue}
         />
         {error && (
           <p className="form-error" role="alert">
@@ -123,6 +190,7 @@ export function App() {
                     <TaskCard
                       key={task.id}
                       task={task}
+                      userId={user.id}
                       onMove={handleMove}
                       onEdit={setEditingTask}
                       onDelete={handleDelete}

@@ -5,6 +5,7 @@ interface TaskFormProps {
   editingTask: Task | null;
   onSubmit: (input: TaskInput) => Promise<void>;
   onCancelEdit: () => void;
+  onPreviewIssue?: (url: string) => Promise<Pick<TaskInput, 'title' | 'description'>>;
 }
 
 const EMPTY_INPUT: TaskInput = { title: '', description: '', assignee: '', priority: 'medium', dueDate: '' };
@@ -16,10 +17,14 @@ function validate(input: TaskInput): string | null {
   return null;
 }
 
-export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps) {
+export function TaskForm({ editingTask, onSubmit, onCancelEdit, onPreviewIssue }: TaskFormProps) {
   const [input, setInput] = useState<TaskInput>(EMPTY_INPUT);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [issueUrl, setIssueUrl] = useState('');
+  const [importing, setImporting] = useState(false);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [imported, setImported] = useState(false);
 
   useEffect(() => {
     setInput(
@@ -38,6 +43,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSaving || importing) return;
     const validationError = validate(input);
     if (validationError) {
       setError(validationError);
@@ -47,6 +53,9 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
     try {
       await onSubmit(input);
       setInput(EMPTY_INPUT);
+      setIssueUrl('');
+      setImported(false);
+      setImportError(null);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save the task');
@@ -55,15 +64,54 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
     }
   }
 
+  async function previewIssue() {
+    if (!onPreviewIssue || importing || isSaving || !issueUrl.trim()) return;
+    setImporting(true);
+    setImportError(null);
+    setImported(false);
+    try {
+      const draft = await onPreviewIssue(issueUrl);
+      setInput((current) => ({ ...current, ...draft }));
+      setError(null);
+      setImported(true);
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : 'Could not preview the GitHub issue');
+    } finally {
+      setImporting(false);
+    }
+  }
+
   const titleLength = input.title.trim().length;
 
   return (
     <form className="task-form" onSubmit={handleSubmit} noValidate>
       <h2>{editingTask ? 'Edit task' : 'New task'}</h2>
+      {!editingTask && onPreviewIssue && (
+        <details className="issue-import">
+          <summary>Import from GitHub</summary>
+          <div className="field">
+            <label htmlFor="issue-url">Public GitHub issue URL</label>
+            <input id="issue-url" type="url" value={issueUrl} maxLength={240} disabled={importing || isSaving}
+              onChange={(event) => { setIssueUrl(event.target.value); setImported(false); }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  void previewIssue();
+                }
+              }} />
+          </div>
+          <button className="btn" type="button" onClick={() => void previewIssue()} disabled={!issueUrl.trim() || importing || isSaving}>
+            {importing ? 'Loading issue…' : 'Fill title and description'}
+          </button>
+          {importError && <p className="form-error" role="alert">{importError}</p>}
+          {imported && <p className="task-meta" role="status">Issue loaded. Review the draft and add the task.</p>}
+        </details>
+      )}
       <div className="field">
         <label htmlFor="task-title">Title *</label>
         <input
           id="task-title"
+          disabled={importing}
           value={input.title}
           onChange={(e) => setInput({ ...input, title: e.target.value })}
           aria-invalid={Boolean(error)}
@@ -111,6 +159,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
         <label htmlFor="task-description">Description</label>
         <textarea
           id="task-description"
+          disabled={importing}
           rows={2}
           value={input.description}
           onChange={(e) => setInput({ ...input, description: e.target.value })}
@@ -122,7 +171,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit }: TaskFormProps)
         </p>
       )}
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary" disabled={isSaving}>
+        <button type="submit" className="btn btn-primary" disabled={isSaving || importing}>
           {editingTask ? 'Save changes' : 'Add task'}
         </button>
         {editingTask && (
