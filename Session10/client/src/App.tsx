@@ -38,7 +38,7 @@ export function App() {
   if (checking || error) {
     return (
       <main className="app-shell auth-shell">
-        <h1>Team Board</h1>
+        <h1 className="brand">Team Board</h1>
         {checking ? <p role="status">Checking your session…</p> : (
           <>
             <p role="alert" className="form-error">{error}</p>
@@ -62,6 +62,7 @@ function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [assigneeFilter, setAssigneeFilter] = useState('');
   const [search, setSearch] = useState('');
   const [signingOut, setSigningOut] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
 
   useEffect(() => {
     let current = true;
@@ -85,6 +86,11 @@ function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
 
   function replaceTask(updated: Task) {
     setTasks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
+  }
+
+  function editTask(task: Task) {
+    setEditingTask(task);
+    setComposerOpen(true);
   }
 
   async function handleSubmit(input: TaskInput) {
@@ -128,78 +134,100 @@ function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <h1>Team Board</h1>
-        <div className="account-summary">
-          <span className="app-summary">{tasks.length} tasks · {overdueCount} overdue</span>
-          <span className="task-meta">{user.username}</span>
-          <button className="btn" onClick={() => void signOut()} disabled={signingOut}>Sign out</button>
+        <div className="app-header-inner">
+          <h1 className="brand">Team Board</h1>
+          <div className="account-summary">
+            <span className="account-name">
+              <span className="account-initial" aria-hidden="true">{user.username[0].toUpperCase()}</span>
+              <span>{user.username}</span>
+            </span>
+            <button className="btn btn-quiet" onClick={() => void signOut()} disabled={signingOut}>Sign out</button>
+          </div>
         </div>
       </header>
       <div className="layout">
-        <aside className="sidebar" aria-label="Task form and filters">
-        <TaskForm
-          key={editingTask?.id ?? 'new'}
-          editingTask={editingTask}
-          onSubmit={handleSubmit}
-          onCancelEdit={() => setEditingTask(null)}
-          onPreviewIssue={api.previewIssue}
-        />
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        )}
-        <div className="filter-bar" role="search">
-          <div className="field">
-            <label htmlFor="filter-assignee">Filter by assignee</label>
-            <select
-              id="filter-assignee"
-              value={assigneeFilter}
-              onChange={(e) => setAssigneeFilter(e.target.value)}
-            >
-              <option value="">Everyone</option>
-              {assignees.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="filter-search">Search title</label>
-            <input
-              id="filter-search"
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+        <aside className="sidebar" aria-label="Task form">
+          <button
+            className={`btn sidebar-toggle${composerOpen ? '' : ' btn-primary'}`}
+            type="button"
+            aria-expanded={composerOpen}
+            aria-controls="task-composer"
+            onClick={() => setComposerOpen(!composerOpen)}
+          >
+            {composerOpen ? 'Hide task form' : editingTask ? 'Continue editing' : 'New task'}
+          </button>
+          <div id="task-composer" className="composer" data-open={composerOpen}>
+            <TaskForm
+              key={editingTask?.id ?? 'new'}
+              editingTask={editingTask}
+              onSubmit={handleSubmit}
+              onCancelEdit={() => setEditingTask(null)}
+              onPreviewIssue={api.previewIssue}
             />
           </div>
-        </div>
         </aside>
         <main className="board">
-          {STATUSES.map((status) => {
-            const columnTasks = sortByPriority(visibleTasks.filter((t) => t.status === status));
-            return (
-              <section key={status} className="column" aria-labelledby={`column-${status}`}>
-                <h2 id={`column-${status}`}>
-                  {STATUS_LABELS[status]} <span className="column-count">{columnTasks.length}</span>
-                </h2>
-                <ul className="task-list">
-                  {columnTasks.length === 0 && <li className="empty-state">No tasks</li>}
-                  {columnTasks.map((task) => (
-                    <TaskCard
-                      key={task.id}
-                      task={task}
-                      userId={user.id}
-                      onMove={handleMove}
-                      onEdit={setEditingTask}
-                      onDelete={handleDelete}
-                    />
+          <div className="board-toolbar">
+            <div className="board-heading">
+              <h2>Tasks</h2>
+              <p className="app-summary">
+                {visibleTasks.length !== tasks.length && `${visibleTasks.length} of `}
+                {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
+                {overdueCount > 0 && <span className="summary-overdue"> · {overdueCount} overdue</span>}
+              </p>
+            </div>
+            <div className="filter-bar" role="search">
+              <div className="field">
+                <label htmlFor="filter-search">Search title</label>
+                <input
+                  id="filter-search"
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Find a task"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="filter-assignee">Filter by assignee</label>
+                <select
+                  id="filter-assignee"
+                  value={assigneeFilter}
+                  onChange={(e) => setAssigneeFilter(e.target.value)}
+                >
+                  <option value="">Everyone</option>
+                  {assignees.map((name) => (
+                    <option key={name} value={name}>{name}</option>
                   ))}
-                </ul>
-              </section>
-            );
-          })}
+                </select>
+              </div>
+            </div>
+          </div>
+          {error && <p className="form-error board-error" role="alert">{error}</p>}
+          <div className="board-columns">
+            {STATUSES.map((status) => {
+              const columnTasks = sortByPriority(visibleTasks.filter((t) => t.status === status));
+              return (
+                <section key={status} className="column" data-status={status} aria-labelledby={`column-${status}`}>
+                  <h3 id={`column-${status}`} className="column-heading">
+                    {STATUS_LABELS[status]} <span className="column-count">{columnTasks.length}</span>
+                  </h3>
+                  <ul className="task-list">
+                    {columnTasks.length === 0 && <li className="empty-state">No tasks</li>}
+                    {columnTasks.map((task) => (
+                      <TaskCard
+                        key={task.id}
+                        task={task}
+                        userId={user.id}
+                        onMove={handleMove}
+                        onEdit={editTask}
+                        onDelete={handleDelete}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
         </main>
       </div>
     </div>

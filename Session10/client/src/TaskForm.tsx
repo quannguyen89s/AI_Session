@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PRIORITIES, PRIORITY_LABELS, TITLE_MAX_LENGTH, type Task, type TaskInput, type TaskPriority } from './types';
 
 interface TaskFormProps {
@@ -18,6 +18,7 @@ function validate(input: TaskInput): string | null {
 }
 
 export function TaskForm({ editingTask, onSubmit, onCancelEdit, onPreviewIssue }: TaskFormProps) {
+  const titleField = useRef<HTMLInputElement>(null);
   const [input, setInput] = useState<TaskInput>(EMPTY_INPUT);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -39,6 +40,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit, onPreviewIssue }
         : EMPTY_INPUT,
     );
     setError(null);
+    if (editingTask) titleField.current?.focus();
   }, [editingTask]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -111,6 +113,7 @@ export function TaskForm({ editingTask, onSubmit, onCancelEdit, onPreviewIssue }
         <label htmlFor="task-title">Title *</label>
         <input
           id="task-title"
+          ref={titleField}
           disabled={importing}
           value={input.title}
           onChange={(e) => setInput({ ...input, title: e.target.value })}

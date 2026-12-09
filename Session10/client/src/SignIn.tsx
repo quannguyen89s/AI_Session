@@ -23,7 +23,7 @@ export function SignIn({ onSignIn, notice }: { onSignIn: (user: User) => void; n
 
   return (
     <main className="app-shell auth-shell">
-      <h1>Team Board</h1>
+      <h1 className="brand">Team Board</h1>
       <form key={String(signup)} className="task-form" onSubmit={submit}>
         <h2>{signup ? 'Create an account' : 'Sign in'}</h2>
         {notice && <p role="status" className="task-meta">{notice}</p>}

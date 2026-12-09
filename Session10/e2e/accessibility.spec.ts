@@ -12,6 +12,13 @@ for (const viewport of [
     const auth = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(auth.violations.map((v) => v.id)).toEqual([]);
     await signUp(page);
+    if (viewport.width < 672) {
+      await expect(page.getByRole('heading', { name: 'Tasks', exact: true })).toBeInViewport();
+      await expect(page.getByLabel('Title *')).toBeHidden();
+      const composer = page.getByRole('button', { name: 'New task', exact: true });
+      await composer.click();
+      await expect(page.getByRole('button', { name: 'Hide task form' })).toHaveAttribute('aria-expanded', 'true');
+    }
     const title = `Accessibility check ${viewport.name} ${Date.now()}`;
     await page.getByLabel('Title *').fill(title);
     await page.getByLabel('Due date').fill('2000-01-01');
