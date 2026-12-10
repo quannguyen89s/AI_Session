@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { signUp } from './sign-up';
 
 test('drag a task card from To do to Doing', async ({ page }) => {
   const title = `Drag task ${Date.now()}`;
-  await page.goto('/');
+  await signUp(page);
 
   await page.getByLabel('Title *').fill(title);
   await page.getByRole('button', { name: 'Add task' }).click();
