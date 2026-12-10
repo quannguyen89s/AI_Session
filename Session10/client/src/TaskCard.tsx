@@ -14,7 +14,14 @@ export function TaskCard({ task, onMove, onEdit, onDelete }: TaskCardProps) {
   const next = STATUSES[index + 1];
 
   return (
-    <li className="task-card">
+    <li
+      className="task-card"
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', String(task.id));
+        e.dataTransfer.effectAllowed = 'move';
+      }}
+    >
       <h3>{task.title}</h3>
       <span className={`badge-priority priority-${task.priority}`}>{PRIORITY_LABELS[task.priority]}</span>
       {task.description && <p className="task-description">{task.description}</p>}

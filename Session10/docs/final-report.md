@@ -9,7 +9,7 @@ Team Board is a single-page shared board – *To do → Doing → Done* – that
 | Story | Feature |
 |-------|---------|
 | US-01 | create, view, edit, delete tasks (title ≤ 80, description, assignee) with inline validation |
-| US-02 | three columns with counts; move tasks with ← / → buttons; persisted on the server |
+| US-02 | three columns with counts; move tasks with ← / → buttons or by **drag-and-drop** between columns (post-v1.0 addition); persisted on the server |
 | US-03 | filter by assignee, case-insensitive title search |
 | US-04 | due dates (`YYYY-MM-DD`, real-calendar validation) and an "Overdue" badge (+ overdue count in the header) |
 | US-05 | priority low/medium/high (default medium); columns ordered high → low, newest first |
@@ -44,7 +44,7 @@ Key decisions:
 ## 5. Quality
 | Area | Result |
 |------|--------|
-| Tests | **52** unit + API (Vitest, Supertest, Testing Library) + **4** Playwright E2E (main flow, axe WCAG A/AA at 1280 px and 375 px, no horizontal scroll) |
+| Tests | **52** unit + API (Vitest, Supertest, Testing Library) + **5** Playwright E2E (main flow, drag-and-drop, axe WCAG A/AA at 1280 px and 375 px, no horizontal scroll) |
 | CI | GitHub Actions: `npm audit --audit-level=high`, type check, tests, E2E on Postgres service; Semgrep job; actions pinned to commit SHAs |
 | Security | Semgrep 2 → 0, npm audit 4 high → 0, 5 fixes incl. a 500 that leaked source paths ([report](security-report.md)) |
 | Review | AI review of the security PR: 6 findings, 5 valid, 4 fixed ([comparison](review-comparison.md)); bug hunt 5/5 |
@@ -68,5 +68,5 @@ Key decisions:
 - Test the README from a clean install every time dependencies change.
 - Probing the running system with hostile input found what scanners missed.
 - Fix bugs one at a time in dependency order – one bug can mask another.
-- Next: shared board password (or simple auth) before real use; drag-and-drop (Could); comments (US-06); uptime monitor on `/health`.
+- Next: shared board password (or simple auth) before real use; comments (US-06); uptime monitor on `/health`.
 - **EXE101 potential:** a lightweight board for student teams with a teacher view (progress of all teams in one class) is a realistic next product step.

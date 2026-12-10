@@ -13,7 +13,7 @@
 | Peer evaluation | ⏳ LMS form (individual) |
 
 ## Final verification (clean `npm ci`)
-`npm run lint` ✅ · `npm test` → 52 passed ✅ · `npm run test:e2e` → 4 passed (stable over repeated runs) ✅ · `npm run build` ✅ · `npm audit` → 0 ✅
+`npm run lint` ✅ · `npm test` → 52 passed ✅ · `npm run test:e2e` → 5 passed (incl. drag-and-drop added after v1.0) (stable over repeated runs) ✅ · `npm run build` ✅ · `npm audit` → 0 ✅
 
 Fixed during final verification: the main-flow E2E test clicked "Doing →" anywhere in the *To do* column; with Postgres the E2E schema keeps tasks from earlier runs, so the locator matched several buttons. The click is now scoped to the test's own card (also back-ported to Session 9).
 

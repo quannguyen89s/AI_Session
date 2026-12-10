@@ -57,7 +57,7 @@ All members have the same rights. Authentication is explicitly out of scope for 
 Team members can leave short comments on a task. *(Not planned before Demo Day.)*
 
 ### Could / Won't
-- **Could:** drag-and-drop between columns; dark mode.
+- **Could:** drag-and-drop between columns (done after v1.0, native HTML5, buttons kept for keyboard users); dark mode.
 - **Won't (this course):** see §7.
 
 ## 4. Data model (first version)
@@ -79,7 +79,7 @@ Fields added by later stories: `dueDate` (US-04), `priority` (US-05).
 
 ## 7. Out of scope
 User accounts / login, multiple boards or teams, notifications (email/push), file attachments,
-real-time collaboration (websockets), drag-and-drop, mobile apps, paid APIs.
+real-time collaboration (websockets), mobile apps, paid APIs.
 
 ## 8. Constraints
 - Stack: React + Vite + TypeScript, Node.js + Express + TypeScript, Prisma + PostgreSQL (Docker locally, Neon/Supabase in production), zod, npm workspaces.

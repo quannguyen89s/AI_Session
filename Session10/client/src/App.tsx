@@ -12,6 +12,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [assigneeFilter, setAssigneeFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [dragOver, setDragOver] = useState<TaskStatus | null>(null);
 
   useEffect(() => {
     api
@@ -113,7 +114,25 @@ export function App() {
           {STATUSES.map((status) => {
             const columnTasks = sortByPriority(visibleTasks.filter((t) => t.status === status));
             return (
-              <section key={status} className="column" aria-labelledby={`column-${status}`}>
+              <section
+                key={status}
+                className={`column${dragOver === status ? ' drag-over' : ''}`}
+                aria-labelledby={`column-${status}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = 'move';
+                  setDragOver(status);
+                }}
+                onDragLeave={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOver(null);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragOver(null);
+                  const task = tasks.find((t) => t.id === Number(e.dataTransfer.getData('text/plain')));
+                  if (task && task.status !== status) void handleMove(task, status);
+                }}
+              >
                 <h2 id={`column-${status}`}>
                   {STATUS_LABELS[status]} <span className="column-count">{columnTasks.length}</span>
                 </h2>

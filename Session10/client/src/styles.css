@@ -99,3 +99,8 @@ h3 { font-size: var(--font-size-body); margin: 0; }
 .priority-high { background: var(--color-priority-high-bg); color: var(--color-priority-high-fg); }
 .priority-medium { background: var(--color-priority-medium-bg); color: var(--color-priority-medium-fg); }
 .priority-low { background: var(--color-priority-low-bg); color: var(--color-priority-low-fg); }
+
+/* Drag & drop */
+.task-card { cursor: grab; }
+.task-card:active { cursor: grabbing; }
+.column.drag-over { outline: 2px dashed var(--color-primary); outline-offset: -2px; }
