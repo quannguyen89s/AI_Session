@@ -39,7 +39,7 @@ Decision criterion (PRD main flow "create a task → move it to Done"): option 2
 
 Automated: `e2e/accessibility.spec.ts` (axe-core, tags `wcag2a`, `wcag2aa`) – runs in CI.
 
-Lighthouse score: not run here (needs Chrome DevTools by hand) – expected ≥ 90 given 0 axe violations; please record the number in the PR.
+Lighthouse Accessibility follow-up (2026-12-09): **100/100** on desktop (1350 × 940) and mobile (375 × 667). Lighthouse 13.7.0 audited this Session 6 production build against the real local API and a temporary SQLite database with an overdue sample task.
 
 ## MVP checkpoint – demo script (3 min)
 1. **User & problem:** "Student project teams lose tasks in group chat; Team Board shows who does what in one screen."

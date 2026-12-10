@@ -1,11 +1,16 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler } from 'express';
+import { requireAuth } from './auth';
 import { prisma } from './db';
 import { httpLogger } from './logger';
 import { tasksRouter } from './routes/tasks';
+import { authRouter } from './routes/auth';
+import { githubRouter } from './routes/github';
 
 export const app = express();
 
+// Render terminates TLS and forwards the client IP through one proxy.
+if (process.env.RENDER === 'true') app.set('trust proxy', 1);
 // Only the deployed frontend may call the API cross-origin. In dev the Vite proxy makes requests same-origin.
 const allowedOrigins = (process.env.CORS_ORIGIN ?? '')
   .split(',')
@@ -25,7 +30,9 @@ app.get('/health', async (_req, res) => {
   }
 });
 
-app.use('/api/tasks', tasksRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/tasks', requireAuth, tasksRouter);
+app.use('/api/integrations/github', requireAuth, githubRouter);
 
 const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
   // Body-parser errors (malformed JSON, body too large) are client errors; never echo their details.

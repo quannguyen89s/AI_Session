@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { app } from '../src/app';
+import { authorization } from './setup';
 import { loadConfig } from '../src/config';
 import { prisma } from '../src/db';
 
@@ -22,7 +23,7 @@ describe('GET /health', () => {
 describe('request id', () => {
   it('500 responses carry the same request id as the X-Request-Id header', async () => {
     vi.spyOn(prisma.task, 'findMany').mockRejectedValueOnce(new Error('boom'));
-    const res = await request(app).get('/api/tasks');
+    const res = await request(app).get('/api/tasks').set('Authorization', authorization);
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ error: 'Internal error', requestId: res.headers['x-request-id'] });
   });

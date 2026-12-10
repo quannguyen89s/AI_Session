@@ -30,12 +30,14 @@ The server validates its environment at startup (`server/src/config.ts`) and exi
 
 ## Deploy (first time)
 1. **Database:** create a Neon (or Supabase) project → copy the pooled connection string.
-2. **Backend (Render):** New → Blueprint → this repo (uses `render.yaml`; `rootDir` = the current session folder) **or** New → Web Service with:
-   - Root directory `Session10` (latest folder), build `npm ci && npm run build -w server && npm run db:deploy -w server`, start `npm run start -w server`, health check path `/health`.
+2. **Backend (Render):** New → Blueprint → this repo. For the Session 9 snapshot, set the Blueprint file path to `Session9/render.yaml`. For a manually configured Web Service, use:
+   - Root directory `Session9`, build `npm ci && npm run build -w server && npm run db:deploy -w server`, start `npm run start -w server`, health check path `/health`.
    - Env: `DATABASE_URL`, `CORS_ORIGIN` (fill in after step 3), `NODE_VERSION=22`.
-3. **Frontend (Vercel):** Import repo → Root directory `Session10/client` → Framework *Vite* → env `VITE_API_URL=https://<render-service>.onrender.com` → Deploy.
+3. **Frontend (Vercel):** Import repo → Root directory `Session9/client` → Framework *Vite* → env `VITE_API_URL=https://<render-service>.onrender.com` → Deploy.
 4. Set `CORS_ORIGIN` on Render to the Vercel URL → Render redeploys.
 5. **Verify:** `curl https://<backend>/health` → `ok/ok`; open the Vercel URL **on a phone**, create → move → delete a task; Render logs show one JSON line per request.
+
+Use the [Session 10 runbook](../../Session10/docs/runbook.md) for the final release.
 
 ## Deploy (normal)
 Merge a PR into `main` → Render and Vercel auto-deploy. Success = Render deploy "Live", `/health` ok, Vercel deployment "Ready", main flow works.

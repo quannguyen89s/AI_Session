@@ -39,7 +39,7 @@ The E2E test found a real accessibility bug: the form input and the filter `<sel
 ## Part D – CI
 - Lab version: `.github/workflows/ci.yml` (in this folder).
 - Active in this repo: `/.github/workflows/ci.yml` at the repo root, running the latest session folder (`PROJECT_DIR`).
-- **Needs a human:** GitHub → Settings → Branches → require the `test` check before merging to `main`.
+- **GitHub follow-up (2026-12-09):** CI passed on the current remote commit. The ruleset for `main` has an empty required-status-check list, so the repository owner still needs to select and enforce the `test` check.
 
 ## Verification (local)
 `npm run lint` ✅ · `npm test` → 29 passed ✅ · `npm run test:e2e` → 1 passed ✅

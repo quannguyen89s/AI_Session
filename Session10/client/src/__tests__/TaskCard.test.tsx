@@ -6,6 +6,7 @@ import type { Task } from '../types';
 
 const baseTask: Task = {
   id: 1,
+  ownerId: 1,
   title: 'Write PRD draft',
   description: '',
   assignee: 'Lan',
@@ -20,7 +21,7 @@ function renderCard(task: Task) {
   const onMove = vi.fn();
   render(
     <ul>
-      <TaskCard task={task} onMove={onMove} onEdit={vi.fn()} onDelete={vi.fn()} />
+      <TaskCard task={task} userId={1} onMove={onMove} onEdit={vi.fn()} onDelete={vi.fn()} />
     </ul>,
   );
   return onMove;
@@ -43,5 +44,13 @@ describe('TaskCard', () => {
   it('shows "Unassigned" when there is no assignee', () => {
     renderCard({ ...baseTask, assignee: null });
     expect(screen.getByText('Unassigned')).toBeInTheDocument();
+  });
+
+  it('lets teammates open comments without exposing task mutation controls', () => {
+    renderCard({ ...baseTask, ownerId: 2 });
+    expect(screen.getByRole('button', { name: 'Comments' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Edit Write PRD draft' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Delete Write PRD draft' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Doing →' })).not.toBeInTheDocument();
   });
 });

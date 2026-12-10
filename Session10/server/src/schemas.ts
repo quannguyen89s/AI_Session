@@ -24,3 +24,10 @@ export const taskInputSchema = z.object({
 export const statusInputSchema = z.object({
   status: z.enum(TASK_STATUSES, { error: 'Status must be one of: todo, doing, done' }),
 });
+
+// PostgreSQL Int columns are signed 32-bit values.
+export function parseId(raw: string): number | null {
+  if (!/^[1-9]\d{0,9}$/.test(raw)) return null;
+  const id = Number(raw);
+  return id <= 2_147_483_647 ? id : null;
+}
