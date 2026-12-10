@@ -33,8 +33,10 @@ PR description (excerpt):
 ## Verification
 `npm run lint` ✅ · `npm test` → 35 passed (21 server + 14 client) ✅ · `npm run test:e2e` → 1 passed ✅
 
+Follow-up (2026-12-09): a clean install passed all 35 unit and API tests again. A separate Playwright MCP run started the configured package in an isolated browser, opened the Session 5 build against the real local API and SQLite, and showed a High-priority test task in the accessibility snapshot.
+
 ## Needs a human
-- Restart Claude Code in this folder and run `/mcp` to confirm the Playwright server connects (approve the project MCP server when prompted).
+- Restart Claude Code in this folder and run `/mcp` to confirm Claude Code connects to the Playwright server under the team's own account.
 - Ask a teammate to run `/test-and-fix` and the subagent on their machine (grading: "works for another team member").
 
 ## Exit ticket

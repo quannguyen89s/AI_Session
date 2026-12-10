@@ -1,17 +1,10 @@
 import { Router } from 'express';
 import { prisma } from '../db';
-import { statusInputSchema, taskInputSchema } from '../schemas';
+import { parseId, statusInputSchema, taskInputSchema } from '../schemas';
+import { commentsRouter } from './comments';
 
 export const tasksRouter = Router();
-
-// Prisma `Int` ids are 32-bit in PostgreSQL; larger values would make Prisma throw (500).
-const MAX_ID = 2_147_483_647;
-
-function parseId(raw: string): number | null {
-  if (!/^[1-9]\d{0,9}$/.test(raw)) return null;
-  const id = Number(raw);
-  return id <= MAX_ID ? id : null;
-}
+tasksRouter.use(commentsRouter);
 
 tasksRouter.get('/', async (_req, res) => {
   const tasks = await prisma.task.findMany({ orderBy: { createdAt: 'desc' } });
@@ -38,7 +31,7 @@ tasksRouter.post('/', async (req, res) => {
     res.status(400).json({ error: parsed.error.issues[0].message });
     return;
   }
-  const task = await prisma.task.create({ data: parsed.data });
+  const task = await prisma.task.create({ data: { ...parsed.data, ownerId: res.locals.session.user.id } });
   res.status(201).json(task);
 });
 
@@ -53,13 +46,15 @@ tasksRouter.put('/:id', async (req, res) => {
     res.status(400).json({ error: parsed.error.issues[0].message });
     return;
   }
-  // updateMany instead of findUnique + update: no race where a concurrent delete turns 404 into 500.
-  const { count } = await prisma.task.updateMany({ where: { id }, data: parsed.data });
-  if (count === 0) {
-    res.status(404).json({ error: 'Task not found' });
+  const [task] = await prisma.task.updateManyAndReturn({
+    where: { id, ownerId: res.locals.session.user.id },
+    data: parsed.data,
+  });
+  if (!task) {
+    res.status(404).json({ error: 'Task not found or you do not own it' });
     return;
   }
-  res.json(await prisma.task.findUnique({ where: { id } }));
+  res.json(task);
 });
 
 tasksRouter.delete('/:id', async (req, res) => {
@@ -68,9 +63,9 @@ tasksRouter.delete('/:id', async (req, res) => {
     res.status(400).json({ error: 'Invalid task id' });
     return;
   }
-  const { count } = await prisma.task.deleteMany({ where: { id } });
+  const { count } = await prisma.task.deleteMany({ where: { id, ownerId: res.locals.session.user.id } });
   if (count === 0) {
-    res.status(404).json({ error: 'Task not found' });
+    res.status(404).json({ error: 'Task not found or you do not own it' });
     return;
   }
   res.status(204).end();
@@ -87,10 +82,13 @@ tasksRouter.patch('/:id/status', async (req, res) => {
     res.status(400).json({ error: parsed.error.issues[0].message });
     return;
   }
-  const { count } = await prisma.task.updateMany({ where: { id }, data: parsed.data });
-  if (count === 0) {
-    res.status(404).json({ error: 'Task not found' });
+  const [task] = await prisma.task.updateManyAndReturn({
+    where: { id, ownerId: res.locals.session.user.id },
+    data: parsed.data,
+  });
+  if (!task) {
+    res.status(404).json({ error: 'Task not found or you do not own it' });
     return;
   }
-  res.json(await prisma.task.findUnique({ where: { id } }));
+  res.json(task);
 });

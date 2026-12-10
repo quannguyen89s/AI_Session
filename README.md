@@ -13,8 +13,10 @@ One folder per session. Each `SessionN/` is a self-contained snapshot of the tea
 | [`Session7`](Session7) | Secure AI Code | Semgrep + npm audit, 5 fixes with regression tests, security report |
 | [`Session8`](Session8) | Code Review & Debugging | bug hunt 5/5, AI review comparison |
 | [`Session9`](Session9) | Ship It: Deploy & Operate | PostgreSQL, env validation, `/health`, JSON logs, runbook, drill postmortem |
-| [`Session10`](Session10) | Demo Day | final report, slides (PDF), final reflection — **latest version (v1.0)** |
+| [`Session10`](Session10) | Demo Day | latest app with accounts, task comments and GitHub issue import; final report, slides and demo recording |
 
 Each folder has its own `README.md` (setup & run) and `labNN-notes.md` (what was done, verification, what still needs a human).
 
 CI (`.github/workflows/ci.yml`) runs on the latest folder (`PROJECT_DIR`).
+
+The [Session 10 submission checklist](Session10/lab10-notes.md) records repository evidence and the remaining course deliverables. The existing `v1.0` tag points to the earlier Demo Day commit.

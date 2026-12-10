@@ -7,6 +7,7 @@ import type { Task } from '../types';
 // US-04 – Overdue indicator (written before the implementation)
 const task: Task = {
   id: 1,
+  ownerId: 1,
   title: 'Submit report',
   description: '',
   assignee: null,
@@ -39,7 +40,7 @@ describe('TaskCard overdue badge', () => {
   it('shows "Overdue" for a past due date', () => {
     render(
       <ul>
-        <TaskCard task={{ ...task, dueDate: '2000-01-01' }} onMove={vi.fn()} onEdit={vi.fn()} onDelete={vi.fn()} />
+        <TaskCard task={{ ...task, dueDate: '2000-01-01' }} userId={1} onMove={vi.fn()} onEdit={vi.fn()} onDelete={vi.fn()} />
       </ul>,
     );
     expect(screen.getByText('Overdue')).toBeInTheDocument();
