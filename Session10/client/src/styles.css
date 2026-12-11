@@ -397,3 +397,8 @@ h2 { font-size: var(--font-size-heading); letter-spacing: -0.025em; }
   .field :is(input, textarea, select) { font-size: 1rem; }
   .task-form { padding: var(--space-4); }
 }
+
+/* Drag & drop */
+.task-card { cursor: grab; }
+.task-card:active { cursor: grabbing; }
+.column.drag-over { outline: 2px dashed var(--color-primary); outline-offset: -2px; }

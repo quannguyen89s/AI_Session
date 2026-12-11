@@ -96,7 +96,7 @@ tracking tasks through *To do → Doing → Done* instead of losing them in grou
 
 ## 7. Out of scope
 Separate boards or team invitations, password recovery, notifications (email/push), file attachments,
-real-time collaboration (websockets), drag-and-drop, mobile apps, paid APIs.
+real-time collaboration (websockets), mobile apps, paid APIs.
 
 ## 8. Constraints
 - Stack: React + Vite + TypeScript, Node.js + Express + TypeScript, Prisma + PostgreSQL (Docker locally, Neon/Supabase in production), zod, npm workspaces.

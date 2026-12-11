@@ -44,7 +44,7 @@ Other commands: `npm run lint` (type check), `npm run build`.
 ```bash
 npm test                        # unit and API tests (Vitest, Supertest, Testing Library)
 npx playwright install chromium # first time only
-npm run test:e2e                # Playwright: main flow + axe accessibility (desktop & 375 px)
+npm run test:e2e                # Playwright: main flow + drag-and-drop + axe accessibility (desktop & 375 px)
 ```
 Agent automations: see [`docs/automations.md`](docs/automations.md).
 

@@ -50,7 +50,7 @@ Key decisions:
 ## 5. Quality
 | Area | Result |
 |------|--------|
-| Tests | **57** unit and API tests (Vitest, Supertest, Testing Library) and **5** Playwright E2E tests, including axe at 1280 px and 375 px |
+| Tests | **57** unit and API tests (Vitest, Supertest, Testing Library) and **5** Playwright E2E tests (including drag-and-drop), including axe at 1280 px and 375 px |
 | CI | GitHub Actions: `npm audit --audit-level=high`, type check, tests, E2E on Postgres service; Semgrep job; actions pinned to commit SHAs |
 | Security | Lab 07 recorded five fixes. The final update adds coverage for session revocation and permissions. Local Semgrep and npm audit scans reported zero findings. See the [security report](security-report.md). |
 | Review | AI review of the Lab 07 security diff recorded 6 findings, with 5 valid and 4 fixed in Lab 08. The paired-team review is still pending. The bug-hunt notes record five fixes. See the [comparison](review-comparison.md). |
@@ -74,5 +74,5 @@ Key decisions:
 - Test the README from a clean install every time dependencies change.
 - Probing the running system with hostile input found what scanners missed.
 - Fix bugs one at a time in dependency order – one bug can mask another.
-- Next: invite-only membership, drag-and-drop and uptime monitoring for `/health`.
+- Next: invite-only membership and uptime monitoring for `/health`.
 - **EXE101 potential:** a lightweight board for student teams with a teacher view (progress of all teams in one class) is a realistic next product step.

@@ -63,6 +63,7 @@ function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [search, setSearch] = useState('');
   const [signingOut, setSigningOut] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
+  const [dragOver, setDragOver] = useState<TaskStatus | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -207,7 +208,26 @@ function Board({ user, onSignOut }: { user: User; onSignOut: () => void }) {
             {STATUSES.map((status) => {
               const columnTasks = sortByPriority(visibleTasks.filter((t) => t.status === status));
               return (
-                <section key={status} className="column" data-status={status} aria-labelledby={`column-${status}`}>
+                <section
+                  key={status}
+                  className={`column${dragOver === status ? ' drag-over' : ''}`}
+                  data-status={status}
+                  aria-labelledby={`column-${status}`}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    setDragOver(status);
+                  }}
+                  onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOver(null);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragOver(null);
+                    const task = tasks.find((t) => t.id === Number(e.dataTransfer.getData('text/plain')));
+                    if (task && task.status !== status) void handleMove(task, status);
+                  }}
+                >
                   <h3 id={`column-${status}`} className="column-heading">
                     {STATUS_LABELS[status]} <span className="column-count">{columnTasks.length}</span>
                   </h3>

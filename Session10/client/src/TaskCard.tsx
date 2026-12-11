@@ -20,7 +20,14 @@ export function TaskCard({ task, userId, onMove, onEdit, onDelete }: TaskCardPro
   const canEdit = task.ownerId === userId;
 
   return (
-    <li className="task-card">
+    <li
+      className="task-card"
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', String(task.id));
+        e.dataTransfer.effectAllowed = 'move';
+      }}
+    >
       <div className="task-card-heading">
         <h4>{task.title}</h4>
         <span className={`badge-priority priority-${task.priority}`}>{PRIORITY_LABELS[task.priority]}</span>
